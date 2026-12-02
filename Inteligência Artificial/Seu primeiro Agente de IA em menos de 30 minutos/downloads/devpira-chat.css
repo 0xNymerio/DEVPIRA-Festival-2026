@@ -1,0 +1,263 @@
+/* =====================================================================
+   Assistente da Agenda · DEVPIRA Festival 2026
+   Custom Chat Styling do Chat Trigger (n8n).
+   Mesma identidade dos slides: fundo preto, tinta clara, logo DEVPIRA 10
+   anos e o laranja do n8n como destaque. Tema claro automático quando o
+   celular está no modo claro (útil sob sol).
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* ---- Paleta DEVPIRA (escuro) ---- */
+  --dp-ground: #0c0c0d;
+  --dp-header: #000000;            /* casa com o fundo preto do logo */
+  --dp-surface: #18181a;
+  --dp-surface-2: #242427;
+  --dp-ink: #f3f1ec;
+  --dp-muted: #a8a59e;
+  --dp-accent: #ff6900;            /* laranja do n8n (orange-500), igual aos slides */
+  --dp-accent-hover: #ff8904;
+  --dp-accent-active: #f54900;
+  --dp-on-accent: #0c0c0d;
+  --dp-logo: url("https://raw.githubusercontent.com/dev-pira/DEVPIRA-Festival-2026/main/Material%20de%20Design/DEVPIRA10Preto.png");
+
+  /* ---- Cores do widget ---- */
+  --chat--color--primary: var(--dp-accent);
+  --chat--color-primary-shade-50: var(--dp-accent-hover);
+  --chat--color--primary-shade-50: var(--dp-accent-hover);
+  --chat--color--primary--shade-100: var(--dp-accent-active);
+  --chat--color--secondary: var(--dp-accent);
+  --chat--color-secondary-shade-50: var(--dp-accent-active);
+  --chat--color-white: var(--dp-ink);
+  --chat--color-light: var(--dp-ground);
+  --chat--color-light-shade-50: var(--dp-surface-2);
+  --chat--color-light-shade-100: var(--dp-muted);
+  --chat--color-medium: var(--dp-surface-2);
+  --chat--color-dark: var(--dp-ink);
+  --chat--color-disabled: #5a5a60;
+  --chat--color-typing: var(--dp-muted);
+
+  /* ---- Base ---- */
+  --chat--spacing: 1rem;
+  --chat--border-radius: 16px;
+  --chat--transition-duration: 0.15s;
+  --chat--font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --chat--font-family--monospace: ui-monospace, "JetBrains Mono", Consolas, monospace;
+
+  /* ---- Janela (modo widget) ---- */
+  --chat--window--width: 420px;
+  --chat--window--height: 640px;
+  --chat--window--bottom: var(--chat--spacing);
+  --chat--window--right: var(--chat--spacing);
+  --chat--window--z-index: 9999;
+  --chat--window--border: 0;
+  --chat--window--border-radius: 20px;
+  --chat--window--margin-bottom: var(--chat--spacing);
+
+  /* ---- Cabeçalho ---- */
+  --chat--header-height: auto;
+  --chat--header--padding: 1.25rem 1.25rem 1.25rem 5.25rem;
+  --chat--header--background: var(--dp-header) var(--dp-logo) no-repeat 1rem center / 3.25rem;
+  --chat--header--color: var(--dp-ink);
+  --chat--header--border-top: none;
+  --chat--header--border-bottom: 4px solid var(--dp-accent);
+  --chat--header--border-left: none;
+  --chat--header--border-right: none;
+  --chat--heading--font-size: 1.5em;
+  --chat--subtitle--font-size: 0.95em;
+  --chat--subtitle--line-height: 1.4;
+
+  /* ---- Mensagens ---- */
+  --chat--message--font-size: 1rem;
+  --chat--message--padding: 0.85rem 1.1rem;
+  --chat--message--border-radius: 18px;
+  --chat--message-line-height: 1.5;
+  --chat--message--margin-bottom: 0.75rem;
+  --chat--message--bot--background: var(--dp-surface);
+  --chat--message--bot--color: var(--dp-ink);
+  --chat--message--bot--border: none;
+  --chat--message--user--background: var(--dp-accent);
+  --chat--message--user--color: var(--dp-on-accent);
+  --chat--message--user--border: none;
+  --chat--message--pre--background: var(--dp-surface-2);
+  --chat--messages-list--padding: 1rem;
+  --chat--message--actions--color: var(--dp-muted);
+  --chat--message--actions--hover: var(--dp-accent);
+
+  /* ---- Botão flutuante (modo widget) ---- */
+  --chat--toggle--size: 64px;
+  --chat--toggle--width: var(--chat--toggle--size);
+  --chat--toggle--height: var(--chat--toggle--size);
+  --chat--toggle--border-radius: 50%;
+  --chat--toggle--background: var(--dp-accent);
+  --chat--toggle--hover--background: var(--dp-accent-hover);
+  --chat--toggle--active--background: var(--dp-accent-active);
+  --chat--toggle--color: var(--dp-on-accent);
+
+  /* ---- Área de digitação ---- */
+  --chat--textarea--height: 52px;
+  --chat--textarea--max-height: 10rem;
+  --chat--input--font-size: 1rem;
+  --chat--input--border: 0;
+  --chat--input--border-radius: 12px;
+  --chat--input--padding: 0.85rem 1rem;
+  --chat--input--background: var(--dp-surface);
+  --chat--input--text-color: var(--dp-ink);
+  --chat--input--line-height: 1.5;
+  --chat--input--placeholder--font-size: var(--chat--input--font-size);
+  --chat--input--border-active: 0;
+  --chat--input--left--panel--width: 2rem;
+  --chat--input--container--background: var(--dp-surface);
+  --chat--input--container--border: 0;
+  --chat--input--container--border-radius: 16px;
+  --chat--input--container--padding: 4px;
+  --chat--input--button--border-radius: 12px;
+
+  /* ---- Botões ---- */
+  --chat--button--padding: 0.7rem 1.1rem;
+  --chat--button--border-radius: 999px;
+  --chat--button--font-size: 1rem;
+  --chat--button--line-height: 1;
+  --chat--button--color--primary: var(--dp-on-accent);
+  --chat--button--background--primary: var(--dp-accent);
+  --chat--button--border--primary: none;
+  --chat--button--color--primary--hover: var(--dp-on-accent);
+  --chat--button--background--primary--hover: var(--dp-accent-hover);
+  --chat--button--border--primary--hover: none;
+  --chat--button--color--primary--disabled: var(--dp-muted);
+  --chat--button--background--primary--disabled: var(--dp-surface-2);
+  --chat--button--border--primary--disabled: none;
+  --chat--button--color--secondary: var(--dp-ink);
+  --chat--button--background--secondary: var(--dp-surface-2);
+  --chat--button--border--secondary: none;
+  --chat--button--color--secondary--hover: var(--dp-ink);
+  --chat--button--background--secondary--hover: #303034;
+  --chat--button--border--secondary--hover: none;
+  --chat--button--color--secondary--disabled: var(--dp-muted);
+  --chat--button--background--secondary--disabled: var(--dp-surface);
+  --chat--button--border--secondary--disabled: none;
+  --chat--close--button--color-hover: var(--dp-accent);
+
+  /* ---- Enviar / anexar ---- */
+  --chat--input--send--button--background: var(--dp-accent);
+  --chat--input--send--button--color: var(--dp-on-accent);
+  --chat--input--send--button--background-hover: var(--dp-accent-hover);
+  --chat--input--send--button--color-hover: var(--dp-on-accent);
+  --chat--input--file--button--background: transparent;
+  --chat--input--file--button--color: var(--dp-muted);
+  --chat--input--file--button--background-hover: var(--dp-surface-2);
+  --chat--input--file--button--color-hover: var(--dp-ink);
+  --chat--files-spacing: 0.25rem;
+
+  /* ---- Corpo e rodapé ---- */
+  --chat--body--background: var(--dp-ground);
+  --chat--footer--background: var(--dp-ground);
+  --chat--footer--color: var(--dp-ink);
+  --chat--footer--border-top: 0;
+  --chat--footer--padding: 0.75rem 1rem 1rem;
+}
+
+/* ---- Tema claro automático (celular no modo claro / sol na sala) ---- */
+@media (prefers-color-scheme: light) {
+  :root {
+    --dp-ground: #f4f2ed;
+    --dp-surface: #ffffff;
+    --dp-surface-2: #e6e3dc;
+    --dp-ink: #111111;
+    --dp-muted: #55524c;
+    --dp-accent: #ca3500;
+    --dp-accent-hover: #b02f00;
+    --dp-accent-active: #9f2d00;
+    --dp-on-accent: #ffffff;
+    /* o cabeçalho continua preto: é onde mora o logo */
+    --chat--header--color: #f3f1ec;
+    --chat--color-disabled: #b5b1a8;
+    --chat--button--background--secondary--hover: #d8d4ca;
+  }
+}
+
+/* =====================================================================
+   Ajustes de classe
+   ===================================================================== */
+
+.chat-layout,
+.chat-window,
+.chat-body {
+  font-family: var(--chat--font-family);
+}
+
+/* Cabeçalho */
+.chat-header {
+  gap: 0.3em;
+}
+.chat-heading {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.chat-header p {
+  color: #a8a59e;
+  margin: 0;
+}
+
+/* Mensagens: largas no celular, com "cauda" do lado de quem fala */
+.chat-message {
+  max-width: 85%;
+  font-weight: 500;
+}
+.chat-message.chat-message-from-bot {
+  border-bottom-left-radius: 4px;
+}
+.chat-message.chat-message-from-user {
+  border-bottom-right-radius: 4px;
+  font-weight: 600;
+}
+
+/* Markdown das respostas do agente */
+.chat-message-markdown strong {
+  font-weight: 800;
+}
+.chat-message-from-bot .chat-message-markdown strong {
+  color: var(--dp-accent);
+}
+.chat-message-markdown a {
+  color: var(--dp-accent);
+  text-underline-offset: 3px;
+}
+.chat-message-markdown ul,
+.chat-message-markdown ol {
+  padding-left: 1.2em;
+  margin: 0.4em 0;
+}
+.chat-message-markdown li + li {
+  margin-top: 0.35em;
+}
+.chat-message-markdown code {
+  font-family: var(--chat--font-family--monospace);
+  font-size: 0.9em;
+  background: var(--dp-surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+/* "digitando…" */
+.chat-message-typing-circle {
+  background-color: var(--dp-accent) !important;
+}
+
+/* Campo de texto */
+.chat-inputs textarea::placeholder {
+  color: var(--dp-muted);
+  opacity: 1;
+}
+.chat-inputs:focus-within {
+  outline: 2px solid var(--dp-accent);
+  outline-offset: 2px;
+}
+
+/* Rodapé "Powered by" mais discreto */
+.chat-powered-by {
+  font-size: 0.8em;
+  color: var(--dp-muted);
+}
