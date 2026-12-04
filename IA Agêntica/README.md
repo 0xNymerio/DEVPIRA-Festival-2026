@@ -8,6 +8,7 @@ Pasta com os materiais das apresentações da trilha **IA Agêntica** no DEVPIRA
 - [MCP Server Engineering, criar Tools é fácil, projetar boas Tools é outra história](MCP%20Server%20Engineering%2C%20criar%20Tools%20%C3%A9%20f%C3%A1cil%2C%20projetar%20boas%20Tools%20%C3%A9%20outra%20hist%C3%B3ria)
 - [Spec Driven Development na prática com OpenSpec](Spec%20Driven%20Development%20na%20pr%C3%A1tica%20com%20OpenSpec)
 - [Vibe coding vs Programação Assistida](Vibe%20coding%20vs%20Programa%C3%A7%C3%A3o%20Assistida)
+  - [README.md](Vibe%20coding%20vs%20Programa%C3%A7%C3%A3o%20Assistida/README.md)
 
 ## Como contribuir
 
