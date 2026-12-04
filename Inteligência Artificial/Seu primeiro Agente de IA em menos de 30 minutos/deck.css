@@ -1,0 +1,632 @@
+/* ===== Fonts (local: o guia pede para não depender da internet) ===== */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+/* ===== Tokens ===== */
+:root,
+:root[data-theme="dark"] {
+  --ground: #0c0c0d;
+  --surface: #18181a;
+  --surface-2: #242427;
+  --ink: #f3f1ec;
+  --muted: #a8a59e;
+  --accent: oklch(69.96% 0.202 44.44); /* n8n orange-500 */
+  --on-accent: #0c0c0d;
+  --wire: #4a4a50;
+}
+:root[data-theme="light"] {
+  --ground: #f4f2ed;
+  --surface: #e6e3dc;
+  --surface-2: #d8d4ca;
+  --ink: #111111;
+  --muted: #4f4c46;
+  --accent: oklch(55.42% 0.1922 35.48); /* n8n orange-700: contraste no fundo claro */
+  --on-accent: #ffffff;
+  --wire: #9c978c;
+}
+
+:root {
+  --font: "Archivo", system-ui, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --margin: 96px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s var(--ease-out), color .4s var(--ease-out);
+}
+
+/* ===== Stage: 1920x1080 escalado para caber na tela ===== */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: center center;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 72px var(--margin);
+  visibility: hidden;
+}
+.slide.is-active { visibility: visible; }
+
+/* ===== Chrome do deck ===== */
+.deck-ui {
+  position: absolute;
+  right: var(--margin);
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+  transition: opacity .3s;
+}
+.is-cover .deck-ui { opacity: 0; }
+
+/* ===== Logo DEVPIRA 10 anos =====
+   Os PNGs oficiais não têm transparência: no escuro usamos o de fundo preto com
+   "screen" (o preto some); no claro, o de fundo branco com "multiply".
+   Funciona abrindo o index.html direto do disco, sem servidor. */
+.devpira-logo { position: relative; display: block; flex: none; isolation: isolate; background: var(--ground); }
+.devpira-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.devpira-logo .on-dark { mix-blend-mode: screen; }
+.devpira-logo .on-light { mix-blend-mode: multiply; display: none; }
+:root[data-theme="light"] .devpira-logo .on-dark { display: none; }
+:root[data-theme="light"] .devpira-logo .on-light { display: block; }
+
+/* ===================================================================
+   CAPA
+   =================================================================== */
+.cover {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.cover__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.cover__brand .devpira-logo { width: 92px; height: 92px; }
+.cover__event {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.cover__event strong { font-weight: 800; display: block; font-size: 30px; }
+.cover__when {
+  text-align: right;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.cover__when strong { display: block; font-weight: 800; font-size: 30px; font-variant-numeric: tabular-nums; }
+
+.cover__head { margin-top: 84px; }
+.cover__title {
+  font-size: 128px;
+  line-height: .96;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.cover__title .line { display: block; }
+.cover__lede {
+  margin-top: 36px;
+  max-width: 1100px;
+  text-wrap: balance;
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.cover__bottom {
+  display: grid;
+  grid-template-columns: 1fr 600px;
+  gap: 72px;
+  align-items: end;
+  padding-bottom: 8px;
+}
+
+/* --- Workflow ilustrado (o próprio agente que vamos montar) --- */
+.flow { width: 100%; height: auto; overflow: visible; }
+.flow .wire { fill: none; stroke: var(--wire); stroke-width: 4; stroke-linecap: round; }
+.flow .wire--sub { stroke-dasharray: 2 12; }
+.flow .node-box { fill: var(--surface); stroke: var(--surface-2); stroke-width: 3; transition: fill .4s, stroke .4s; }
+.flow .node-box--agent { fill: var(--surface-2); }
+.flow .node-icon { color: var(--ink); }
+.flow .node-icon--accent { color: var(--accent); }
+.flow .node-label { fill: var(--ink); font-family: var(--font); font-size: 24px; font-weight: 600; }
+.flow .node-label--big { font-size: 34px; font-weight: 800; letter-spacing: -.01em; }
+.flow .node-label--small { fill: var(--muted); font-size: 20px; font-weight: 500; }
+.flow .pulse { fill: var(--accent); }
+.flow .node-hl { fill: none; stroke: var(--accent); stroke-width: 4; opacity: 0; }
+
+/* --- Palestrante --- */
+.speaker {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+  align-items: end;
+}
+.speaker__photo {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+.speaker__photo .photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.speaker__photo .photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.45);
+  transform-origin: 50% 8%;
+}
+.speaker__badge {
+  position: absolute;
+  right: -46px;
+  bottom: -26px;
+  width: 112px;
+  height: auto;
+}
+.speaker__name {
+  font-size: 46px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.speaker__role {
+  margin-top: 14px;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ink);
+}
+.speaker__role span { color: var(--muted); display: block; }
+.speaker__text { padding-left: 40px; padding-bottom: 6px; }
+
+/* ===================================================================
+   BASE DOS SLIDES INTERNOS
+   =================================================================== */
+.h2 {
+  font-size: 92px;
+  line-height: .98;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+kbd {
+  font-family: var(--mono);
+  font-size: .85em;
+  font-weight: 600;
+  padding: 2px 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+code { font-family: var(--mono); font-size: .9em; }
+
+/* Janela de chat (fragmento de interface) */
+.chat {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.chat__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 32px;
+  background: var(--surface-2);
+  font-size: 24px;
+  font-weight: 700;
+}
+.chat__icon { width: 32px; height: 32px; color: var(--accent); }
+.chat__body {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.bubble {
+  max-width: 88%;
+  padding: 20px 26px;
+  font-size: 28px;
+  line-height: 1.4;
+  border-radius: 22px;
+}
+.bubble p + p { margin-top: 14px; }
+.bubble--me {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  border-bottom-right-radius: 6px;
+}
+.bubble--bot {
+  align-self: flex-start;
+  background: var(--ground);
+  border-bottom-left-radius: 6px;
+}
+.chat__tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.chat__tool svg { width: 28px; height: 28px; color: var(--accent); }
+.chat__flag {
+  align-self: flex-start;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ground);
+  background: var(--ink);
+  padding: 10px 18px;
+}
+
+/* ---------- 02 Problema ---------- */
+.problem { display: flex; flex-direction: column; justify-content: space-between; padding-top: 120px; padding-bottom: 120px; }
+.problem .h2 { max-width: 1600px; }
+.problem__body {
+  display: grid;
+  grid-template-columns: 1fr 620px;
+  gap: 96px;
+  align-items: end;
+}
+.problem__lead { font-size: 30px; font-weight: 600; color: var(--muted); margin-bottom: 22px; }
+.pains { list-style: none; display: grid; gap: 14px; }
+.pains li {
+  position: relative;
+  width: fit-content;
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.pains .strike {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 54%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.problem__verdict {
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  padding: 40px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- 03 Solução ---------- */
+.solution {
+  display: grid;
+  grid-template-columns: 760px 1fr;
+  gap: 96px;
+  align-items: center;
+}
+.solution__mark {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  margin: -72px 0 -72px calc(var(--margin) * -1);
+  height: calc(100% + 144px);
+}
+.n8n-logo { width: 580px; height: auto; fill: #ffffff; overflow: visible; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 56px; margin-top: 64px; }
+.facts dt { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+.facts dd { font-size: 28px; line-height: 1.4; }
+
+/* ---------- 04 Quem sou ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 700px 1fr;
+  gap: 112px;
+  align-items: center;
+}
+.about__photo {
+  margin: -72px 0 -72px calc(var(--margin) * -1);
+  height: calc(100% + 144px);
+  overflow: hidden;
+  background: #000;
+}
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+}
+.about__name { font-size: 112px; line-height: .95; font-weight: 800; letter-spacing: -.04em; }
+.about__role { margin-top: 24px; font-size: 40px; font-weight: 600; color: var(--accent); }
+.about__bio { margin-top: 40px; font-size: 34px; line-height: 1.45; max-width: 900px; }
+.about__cert { margin-top: 48px; display: flex; align-items: center; gap: 28px; }
+.about__cert img { width: 150px; height: auto; }
+.about__cert p { font-size: 28px; line-height: 1.3; }
+.about__cert strong { font-size: 36px; font-weight: 800; }
+.about__link { margin-top: 44px; display: flex; align-items: center; gap: 28px; }
+.about__link p { font-size: 30px; font-weight: 800; line-height: 1.3; }
+.about__link span { display: block; font-size: 26px; font-weight: 500; color: var(--muted); }
+.mini-qr { width: 170px; height: 170px; padding: 14px; background: #fff; flex: none; }
+.mini-qr--lg { width: 210px; height: 210px; }
+.mini-qr svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- 05 LLM solta ---------- */
+.llm { display: grid; grid-template-rows: auto auto 1fr; padding-top: 88px; padding-bottom: 88px; }
+.llm__ask { margin-top: 28px; font-size: 32px; line-height: 1.35; color: var(--muted); }
+.llm__ask strong { color: var(--ink); font-weight: 700; }
+.lanes { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.lane {
+  background: var(--surface);
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.lane__pipe { display: flex; align-items: center; gap: 0; }
+.lane__pipe span { font-size: 24px; font-weight: 600; color: var(--muted); }
+.lane__pipe b {
+  font-size: 28px;
+  font-weight: 800;
+  padding: 14px 24px;
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+.lane--agent .lane__pipe b { background: var(--accent); color: var(--on-accent); }
+.lane__pipe i { flex: 1; min-width: 32px; height: 4px; margin: 0 14px; background: var(--wire); transform-origin: left; }
+.lane__out { font-size: 42px; line-height: 1.4; font-weight: 500; }
+.lane__verdict { margin-top: auto; font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
+.lane:not(.lane--agent) .lane__verdict { color: var(--muted); }
+.lane--agent .lane__verdict { color: var(--accent); }
+.actions { list-style: none; display: grid; gap: 30px; }
+.actions li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  column-gap: 20px;
+  align-items: center;
+}
+.actions li::before {
+  content: "✓";
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.actions em { font-style: normal; font-size: 38px; font-weight: 700; }
+.actions span { font-size: 28px; color: var(--muted); }
+
+/* ---------- 06 Agente ---------- */
+.agent { display: grid; grid-template-columns: 1fr 760px; gap: 64px; align-items: center; }
+.parts { margin-top: 56px; display: grid; gap: 28px; }
+.parts div { display: grid; grid-template-columns: 300px 1fr; align-items: baseline; }
+.parts dt { font-size: 40px; font-weight: 800; color: var(--accent); }
+.parts dd { font-size: 34px; }
+.loop { width: 760px; height: 760px; overflow: visible; }
+.loop__ring { fill: none; stroke: var(--surface-2); stroke-width: 6; }
+.loop__stop circle { fill: var(--surface-2); }
+.loop__stop text { fill: var(--ink); font-family: var(--font); font-size: 30px; font-weight: 700; }
+.loop__stop.is-lit circle { fill: var(--accent); }
+.loop__center { fill: var(--ink); font-family: var(--font); font-size: 52px; font-weight: 800; letter-spacing: -.02em; }
+.loop__center--small { font-size: 34px; font-weight: 500; fill: var(--muted); letter-spacing: 0; }
+.loop__dot { fill: var(--accent); }
+
+/* ---------- 07 Espectro ---------- */
+.spectrum { display: flex; flex-direction: column; justify-content: space-between; padding-top: 120px; padding-bottom: 120px; }
+.track { position: relative; }
+.track__line { position: absolute; left: 0; top: 18px; height: 8px; background: var(--surface-2); width: calc((100% - 96px) / 3 * 2 + 96px + 22px); /* termina no ponto do Agente */ }
+.track__fill { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.track__stops { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; position: relative; }
+.track__stops li { padding-top: 76px; position: relative; }
+.track__stops li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.track__stops li.is-lit::before { background: var(--accent); }
+.track__stops b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+.track__stops span { display: block; margin-top: 14px; font-size: 30px; line-height: 1.35; max-width: 360px; }
+.track__stops li.is-here b { color: var(--accent); }
+.spectrum__verdict { font-size: 52px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; max-width: 1728px; }
+
+/* ---------- 08 O que vamos construir ---------- */
+.build { display: grid; grid-template-columns: 1fr 820px; gap: 96px; align-items: center; }
+.steps { margin-top: 56px; padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 22px; }
+.steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  font-size: 38px;
+  font-weight: 600;
+}
+.steps li::before {
+  content: counter(s);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  font-size: 28px;
+  font-weight: 800;
+}
+.chat--tall .bubble--bot { max-width: 94%; }
+
+/* ---------- 09 Ao vivo ---------- */
+.live { display: grid; grid-template-rows: auto 1fr auto; }
+.live__head { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+.live__hint { font-size: 22px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.timer {
+  align-self: center;
+  font-size: 420px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  transition: color .3s;
+}
+.timer.is-running { color: var(--accent); }
+.timer.is-over { color: #ff4d4d; }
+.checks { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; counter-reset: c; }
+.checks li {
+  counter-increment: c;
+  padding: 26px 28px;
+  background: var(--surface);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  transition: background-color .3s, color .3s;
+}
+.checks li::before { content: counter(c); display: block; font-size: 40px; font-weight: 800; margin-bottom: 8px; color: var(--muted); }
+.checks li.is-done { background: var(--accent); color: var(--on-accent); }
+.checks li.is-done::before { content: "✓"; color: var(--on-accent); }
+
+/* ---------- 10 Vídeo ---------- */
+.video { display: grid; grid-template-rows: auto 1fr; gap: 40px; }
+.video__title { font-size: 52px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.video__title b { color: var(--accent); margin-right: 18px; }
+.video__frame { position: relative; background: #000; min-height: 0; }
+.video__frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.video__missing {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-size: 32px;
+  color: #f3f1ec;
+  background: var(--surface);
+}
+.video__frame.is-missing .video__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--ink);
+}
+.video__frame.is-missing video { visibility: hidden; }
+
+/* ---------- 11 Teste você ---------- */
+.try { display: grid; grid-template-columns: 1fr 640px; gap: 96px; align-items: center; }
+.ideas { list-style: none; margin-top: 56px; display: grid; gap: 24px; }
+.ideas li { font-size: 40px; line-height: 1.3; font-weight: 600; }
+.qr { display: grid; justify-items: center; gap: 28px; }
+.qr__code {
+  width: 520px;
+  height: 520px;
+  background: #fff;
+  padding: 40px;
+  display: grid;
+  place-items: center;
+}
+.qr__code svg { width: 100%; height: 100%; }
+.qr__code.is-empty { background: var(--surface); color: var(--muted); font-size: 28px; text-align: center; padding: 64px; line-height: 1.4; }
+.qr__caption { font-size: 28px; font-weight: 600; text-align: center; }
+.try__note { margin-top: 48px; font-size: 30px; line-height: 1.4; color: var(--muted); max-width: 900px; }
+.login {
+  width: 640px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.login[hidden] { display: none; }
+.login div { background: var(--surface); padding: 18px 24px; }
+.login dt { font-size: 22px; font-weight: 600; color: var(--muted); }
+.login dd { margin-top: 4px; font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.qr__caption strong { display: block; margin-top: 6px; font-size: 52px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+
+/* ---------- 12 Encerramento ---------- */
+.end { display: grid; grid-template-columns: 1fr 560px; gap: 112px; align-items: center; }
+.end__title { font-size: 220px; line-height: .9; font-weight: 900; letter-spacing: -.06em; }
+.end__lead { margin-top: 40px; font-size: 38px; line-height: 1.35; max-width: 1000px; }
+.end__lead strong { font-weight: 800; color: var(--accent); }
+.downloads { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; }
+.dl {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 18px 28px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s, transform .2s;
+}
+.dl span { font-size: 22px; font-weight: 600; color: var(--muted); }
+.dl--main { background: var(--accent); color: var(--on-accent); }
+.dl--main span { color: var(--on-accent); opacity: .7; }
+.dl:hover { transform: translateY(-3px); }
+.dl:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+.end__me { margin-top: 48px; display: flex; align-items: center; gap: 28px; }
+.end__me p { font-size: 28px; line-height: 1.4; color: var(--muted); }
+.end__me strong { display: block; font-size: 38px; font-weight: 800; color: var(--ink); }
+.end__nps { display: grid; gap: 28px; justify-items: center; }
+.end__nps img { width: 520px; height: 520px; background: #fff; padding: 28px; }
+.end__nps p { font-size: 32px; line-height: 1.3; font-weight: 700; text-align: center; }
+
+/* ===== Menos movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+  html, body { transition: none; }
+}
