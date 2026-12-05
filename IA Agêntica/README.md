@@ -9,6 +9,8 @@ Pasta com os materiais das apresentações da trilha **IA Agêntica** no DEVPIRA
 - [Spec Driven Development na prática com OpenSpec](Spec%20Driven%20Development%20na%20pr%C3%A1tica%20com%20OpenSpec)
 - [Vibe coding vs Programação Assistida](Vibe%20coding%20vs%20Programa%C3%A7%C3%A3o%20Assistida)
   - [README.md](Vibe%20coding%20vs%20Programa%C3%A7%C3%A3o%20Assistida/README.md)
+- [x402 - Conectando Agentes de IA à Economia On-chain](x402%20-%20Conectando%20Agentes%20de%20IA%20%C3%A0%20Economia%20On-chain)
+  - [x402 Conectando Agentes de IA à Economia On-chain.pdf](x402%20-%20Conectando%20Agentes%20de%20IA%20%C3%A0%20Economia%20On-chain/x402%20Conectando%20Agentes%20de%20IA%20%C3%A0%20Economia%20On-chain.pdf)
 
 ## Como contribuir
 
