@@ -5,6 +5,7 @@ Pasta com os materiais das apresentações da trilha **Agilidade & Fluxo** no DE
 ## Conteúdo
 
 - [Antes da IA, vem a operação](Antes%20da%20IA%2C%20vem%20a%20opera%C3%A7%C3%A3o)
+  - [Antes da IA vem a Operação.pdf](Antes%20da%20IA%2C%20vem%20a%20opera%C3%A7%C3%A3o/Antes%20da%20IA%20vem%20a%20Opera%C3%A7%C3%A3o.pdf)
 - [Dev com IA quem decide quando ninguém está olhando](Dev%20com%20IA%20quem%20decide%20quando%20ningu%C3%A9m%20est%C3%A1%20olhando)
 - [Inteligência emocional para times de tecnologia](Intelig%C3%AAncia%20emocional%20para%20times%20de%20tecnologia)
   - [IE_times_tecnologia_DevPira2026.pdf](Intelig%C3%AAncia%20emocional%20para%20times%20de%20tecnologia/IE_times_tecnologia_DevPira2026.pdf)
